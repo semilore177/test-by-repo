@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<<meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scan Barcode</title>
+  <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    #barcodes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: 30px;
+    }
+ .barcode-item {
+      text-align: center;
+    }
+    .barcode-item canvas {
+      display: block;
+      margin: auto;
+    }
+  </style>
+</head>
+<body>
+  <script>protectPage();</script>
+
+  <h2>Scan a Barcode to Access Content</h2>
+  <div id="reader"></div>
+  <p id="result">Waiting for scan...</p>
+  <h3>Generated Barcodes</h3>
+  <div id="barcodes">Loading barcodes...</div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const category = params.get('category');
+
+    // Scanner function
+    function onScanSuccess(decodedText) {
+      document.getElementById('result').innerText = Scanned: ${decodedText};
+
+      fetch('data.json')
+        .then(res => res.json())
+        .then(data => {
+          const subs = data[category]?.subcategories;
+          if (!subs || !subs[decodedText.toLowerCase()]) {
+            document.getElementById('result').innerText = "No matching subcategory.";
+            return;
+          }
+ window.location.href = subcategory.html?category=${category}&sub=${decodedText.toLowerCase()};
+        });
+
+      html5QrCode.stop();
+    }
+
+    const html5QrCode = new Html5Qrcode("reader");
+    html5QrCode.start(
+      { facingMode: "environment" },
+      { fps: 10, qrbox: 250 },
+      onScanSuccess,
+      () => {}
+    );
+
+    // Barcode generation function
+    fetch('data.json')
+      .then(res => res.json())
+      .then(data => {
+        const barcodesContainer = document.getElementById('barcodes');
+        barcodesContainer.innerHTML = ""; // clear loading text
+   if (!data[category] || !data[category].subcategories) {
+          barcodesContainer.innerHTML = <p>No subcategories found for "${category}".</p>;
+          return;
+        }
+
+        const subs = Object.keys(data[category].subcategories);
+        subs.forEach(sub => {
+          const item = document.createElement("div");
+          item.className = "barcode-item";
+
+          const label = document.createElement("p");
+          label.innerText = sub;
+
+          const canvas = document.createElement("canvas");
+          QRCode.toCanvas(canvas, sub, { width: 150 }, (err) => {
+            if (err) console.error(err);
+          });
+  item.appendChild(canvas);
+          item.appendChild(label);
+          barcodesContainer.appendChild(item);
+        });
+      });
+  </script>
+
+  <script src="auth.js"></script>
+</body>
+</html>

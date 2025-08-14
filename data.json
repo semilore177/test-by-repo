@@ -1,0 +1,59 @@
+{
+  "science": {
+    "title": "Science",
+    "subcategories": {
+      "Professor Benjamin Aribisala": {
+        "title": "Professor Benjamin Aribisala",
+        "topics": ["1 Office Table", "2 Chairs", "1 Fridge", "1 Printer", "2 Laptop", "1 Water Dispenser", "1 Scanner"]
+      },
+      "Dr Ashokere": {
+        "title": "Dr Ashokere",
+        "topics": ["1 Bookshelf", "1 Chair", "1 Table", "2 V.C Potrait", "2 Visitors Chair", "2 O.X Fan", "1 Scanner", "1 Laptop"]
+      },
+      "Dr Shotanwa": {
+        "title": "Dr Shotanwa",
+        "topics": ["1 Table", "1 Chair", "2 Laptop", "1 Internet/Wifi Access", "3 Visitor Chair"]
+      },
+      "Dr Adams": {
+        "title": "Dr Adams",
+        "topics": ["1 Table", "1 Chair", "1 Standing Air-conditioner", "1 Laptop", "1 Printer"]
+      }
+    }
+
+  },
+  "fms": {
+    "title": "fms",
+    "subcategories": {
+    "Professor Akande": {
+      "title": "Professor Akande",
+      "topics": ["1 Intercom", "2 Bookshelf", "1 Air Conditioner", "1 Office Desk", "1 Office Table", "1 Laptop", "2 Flower Vase"]
+    },
+    "Dr Banire": {
+     "title": "Dr Banire",
+      "topics": ["1 Laptop", "1 Office Table", "1 Office Desk", "2 Official Stamp", "1 Intercom", "2 Bookshelf"]
+     },
+     "Dr Shittu": {
+      "title": "Dr Shittu",
+      "topics": ["1 Office Desk", "1 Office Table", "1 Laptop", "1 Intercom"]
+     }
+    } 
+    
+  },
+  "art": {
+    "title": "Art",
+    "subcategories": {
+      "Professor Bello": {
+        "title": "Professor Bello",
+        "topics": ["1 Office Table", "1 Chair", "1 Water Dispenser", "1 Mulitimedia Speaker", "1 Projector", "2 Wall Clock"]
+      },
+      "Dr Senapon Jerry": {
+        "title": "Dr Senapon Jerry",
+        "topics": ["4 Lighting Equipment", "3 Set Of Camera", "1 Table", "2 Whiteboard"]
+      }
+    }
+  }
+}
+ 
+    
+    
+
